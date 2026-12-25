@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ca"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Dead Beat</title>
+<meta name="description" content="El Tabaler ha perdut la colla, i el cap també. Troba els cinc dansaires de la Dansa de la Mort i clava a terra el Gran Capgròs! Joc de 16 bits amb un sol dit.">
+<meta property="og:type" content="website"><meta property="og:title" content="Dead Beat"><meta property="og:description" content="El Tabaler ha perdut la colla, i el cap també. Troba els cinc dansaires de la Dansa de la Mort i clava a terra el Gran Capgròs! Joc de 16 bits amb un sol dit."><meta property="og:url" content="https://joancopla.github.io/grand-nemini-park/deadbeat/"><meta property="og:image" content="https://joancopla.github.io/grand-nemini-park/deadbeat/targeta.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ca_ES"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icona-192.png"><link rel="apple-touch-icon" href="icona-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dead Beat"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="luckiest-guy.woff2">
+<meta name="theme-color" content="#1c0033">
+<style>
+@font-face{font-family:"Luckiest Guy";src:url(luckiest-guy.woff2) format("woff2");font-display:block}
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;height:100%;overflow:hidden;background:#1c0033;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+body{display:flex;justify-content:center;align-items:flex-start}
+canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated;touch-action:none;flex:none}
+#carrega{position:fixed;inset:0;display:grid;place-items:center;padding:0 28px;text-align:center;text-wrap:balance;color:#fff5ce;background:#1c0033;font:26px/1.3 "Luckiest Guy",system-ui,sans-serif}.llest #carrega{display:none}
+.tele:after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 calc(var(--px)*.55),#0006 calc(var(--px)*.55) var(--px)),radial-gradient(#0000 62%,#000a)}
+</style></head><body>
+<canvas id="c" role="img" aria-label="Dead Beat: joc de plataformes de 16 bits. Arrossega el dit per caminar, toca per saltar i llisca de pressa per llançar el cap."></canvas>
+<div id="carrega" role="status">Afinant el tabal…</div>
+<script>
+window.avis=function(t){var e=document.getElementById('carrega');if(document.body.classList.contains('llest')||e.dataset.m)return;e.dataset.m=1;e.setAttribute('role','alert');e.textContent=t};
+addEventListener('error',function(){avis('El joc no s’ha pogut obrir. Actualitza la pàgina o obre’l amb un altre navegador.')},true);
+</script>
+<script src="joc.js?04c884da"></script>
+<noscript>Aquest joc necessita JavaScript.</noscript>
+</body></html>
