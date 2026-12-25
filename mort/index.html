@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ca"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Mort de riure</title>
+<meta name="description" content="La Mort s’ha adormit i la Dansa ja comença. Ajuda-la a travessar Verges! Joc gratuït per al mòbil, amb un sol dit.">
+<meta property="og:type" content="website"><meta property="og:title" content="Mort de riure"><meta property="og:description" content="La Mort s’ha adormit i la Dansa ja comença. Ajuda-la a travessar Verges! Joc gratuït per al mòbil, amb un sol dit."><meta property="og:url" content="https://joancopla.github.io/grand-nemini-park/mort/"><meta property="og:image" content="https://joancopla.github.io/grand-nemini-park/mort/targeta.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ca_ES"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icona-192.png"><link rel="apple-touch-icon" href="icona-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mort de riure"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="chango.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="titan-one.woff2">
+<meta name="theme-color" content="#1c1140">
+<style>
+@font-face{font-family:"Chango";src:url(chango.woff2) format("woff2");font-display:block}@font-face{font-family:"Titan One";src:url(titan-one.woff2) format("woff2");font-display:block}
+:root{--os:#fff1d6;--foc:#ffb02e;--verm:#e3262f;--nit:#1c1140;--lila:#5b3a8f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--nit);color:var(--os);font-family:"Titan One",system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+[hidden]{display:none!important}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s}.llest canvas{opacity:1}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:none}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#carrega{position:fixed;inset:0;display:grid;place-items:center;font-size:20px;opacity:1;transition:opacity .4s;pointer-events:none}.llest #carrega{opacity:0}
+#iris{position:fixed;inset:0;pointer-events:none;display:grid;place-items:center;overflow:hidden;z-index:6}
+#iris:before{content:"";width:10px;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 200vmax #0f0822;transform:scale(calc(260vmax / 10px * 1));transform:scale(400);transition:transform .45s cubic-bezier(.3,0,.4,1)}#iris.t:before{transform:scale(0)}
+/* títol */
+#titol{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(26px + env(safe-area-inset-top)) 18px calc(30px + env(safe-area-inset-bottom));text-align:center;z-index:3;background:linear-gradient(#1c114099,#1c114000 34%,#1c114000 62%,#1c1140cc)}
+h1{margin:0;font-family:Chango,"Titan One",system-ui;font-weight:400;font-size:min(20vw,12.4vh,150px);line-height:.84;letter-spacing:-.02em;color:var(--os);display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 .06em 0 #0f0822) drop-shadow(0 .12em .1em #0f082299)}
+h1 span{display:block;-webkit-text-stroke:.055em #2a1550;paint-order:stroke fill}h1 .a{color:var(--os);transform:rotate(-4deg)}h1 .b{font-size:.4em;color:var(--foc);margin:.06em 0 -.02em;transform:rotate(-2deg)}h1 .c{color:var(--foc);transform:rotate(-5deg)}
+.llest h1 span{animation:cau .7s cubic-bezier(.2,1.5,.4,1) backwards}h1 .b{animation-delay:.12s!important}h1 .c{animation-delay:.22s!important}@keyframes cau{from{translate:0 -120%;opacity:0}}
+.peu{display:flex;flex-direction:column;align-items:center;gap:14px}.peu p{margin:0;font-size:17px;line-height:1.3;max-width:24ch;text-wrap:balance;text-shadow:0 2px 0 #0f0822}
+.gros{background:var(--verm);color:#fff;font-size:30px;padding:14px 46px 16px;border-radius:18px;box-shadow:inset 0 -6px 0 #0003,0 6px 0 #7d0f18;transition:transform .08s,box-shadow .08s}.gros:active{transform:translateY(5px);box-shadow:inset 0 -3px 0 #0003,0 1px 0 #7d0f18}
+.llest #juga{animation:bat 1.3s ease-in-out infinite}@keyframes bat{0%,60%,100%{scale:1}12%{scale:1.06}24%{scale:1}34%{scale:1.035}}
+/* marcadors */
+#hud{position:fixed;left:0;right:0;top:0;padding:calc(12px + env(safe-area-inset-top)) 14px 0;display:flex;align-items:flex-start;gap:10px;z-index:2;pointer-events:none;font-size:25px}
+.mc{display:flex;align-items:center;gap:7px;padding:4px 13px 4px 6px;border-radius:14px;background:#1c1140a6;text-shadow:0 2px 0 #0f0822;font-variant-numeric:tabular-nums}.mc svg{width:34px;height:34px;display:block}.mc.b{animation:puf .26s}@keyframes puf{40%{scale:1.16}}
+#bP{margin-left:auto;pointer-events:auto;width:46px;height:46px;border-radius:14px;background:#1c1140a6;display:grid;place-items:center}#bP:before{content:"";width:17px;height:19px;border:solid var(--os);border-width:0 6px}
+#av{position:fixed;left:50%;top:21%;translate:-50% 0;z-index:2;pointer-events:none;font-size:23px;line-height:1.15;text-align:center;width:max-content;max-width:86vw;text-wrap:balance;padding:9px 18px 11px;border-radius:16px;background:#1c1140cc;opacity:0;scale:.7;transition:opacity .18s,scale .25s cubic-bezier(.2,1.6,.4,1)}#av.v{opacity:1;scale:1}#av.gran{font-family:Chango,"Titan One";font-size:min(17vw,84px);background:none;color:var(--foc);-webkit-text-stroke:.05em #2a1550;paint-order:stroke fill;filter:drop-shadow(0 5px 0 #0f0822)}
+/* controls */
+#ctl{position:fixed;inset:0;z-index:1;touch-action:none}
+#joy{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transition:opacity .15s;pointer-events:none}#joy.v{opacity:1}#joy:before{content:"";position:absolute;width:128px;height:128px;left:-64px;top:-64px;border-radius:50%;background:#1c11404d;border:3px solid #fff1d64d}#pom{position:absolute;width:52px;height:52px;border-radius:50%;background:#fff1d6b3;box-shadow:inset 0 -5px 0 #0002;transform:translate(-50%,-50%)}
+/* panells */
+.vel{position:fixed;inset:0;z-index:4;display:grid;place-items:center;padding:18px;background:#0f0822a6}#final{background:linear-gradient(#0f082200 30%,#0f0822cc 78%);place-items:end center;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.pan{width:min(400px,100%);background:var(--os);color:#2a1550;border-radius:24px;padding:20px 22px 22px;text-align:center;box-shadow:0 8px 0 #0f0822;animation:puja .45s cubic-bezier(.2,1.4,.4,1)}@keyframes puja{from{translate:0 60px;opacity:0}}
+.pan h2{margin:0 0 4px;font-family:Chango,"Titan One";font-weight:400;font-size:29px;line-height:1.02;color:var(--verm);text-wrap:balance}.pan p{margin:0 0 12px;font-size:17px;line-height:1.3}
+.pan dl{display:grid;grid-template-columns:1fr auto;gap:5px 14px;margin:0 0 16px;text-align:left;font-size:18px}.pan dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.pan .f{display:flex;flex-direction:column;gap:12px}.pan .gros{font-size:23px;padding:11px 20px 13px}.sec{font-size:18px;padding:10px;color:#5b3a8f}
+@media(min-aspect-ratio:1/1){#titol{align-items:flex-start;padding-left:max(34px,6vw);text-align:left;background:linear-gradient(90deg,#1c1140cc,#1c114000 58%)}h1{align-items:flex-start;font-size:min(24vh,11vw)}.peu{align-items:flex-start}#av{top:14%}#final{place-items:center end;padding-right:5vw;background:linear-gradient(270deg,#0f0822b0,#0f082200 60%)}}
+@media(max-height:430px){.gros{font-size:24px;padding:10px 36px 12px}.peu{gap:9px}.peu p{font-size:15px;max-width:40ch}.pan{padding:14px 18px}.pan dl{font-size:16px;gap:2px 14px;margin-bottom:10px}}
+@media(max-height:700px) and (max-aspect-ratio:1/1){#final .pan{padding:13px 18px 16px}#final .pan h2{font-size:23px}#final .pan p{display:none}#final .pan dl{font-size:16px;gap:2px 14px;margin:8px 0 11px}#final .gros{font-size:20px;padding:9px 20px 11px}}
+@media(prefers-reduced-motion:reduce){.llest h1 span,.llest #juga{animation:none}}
+</style>
+</head><body>
+<canvas id="c" aria-label="Joc de plataformes: la Mort de Verges corre pels carrers del poble"></canvas>
+<div id="carrega">La Mort es lleva…</div>
+<div id="ctl" hidden><div id="joy"><div id="pom"></div></div>
+</div>
+<div id="hud" hidden><div class="mc" aria-label="Cargols"><svg viewBox="0 0 40 40"><circle cx="20" cy="21" r="14" fill="#ffb02e" stroke="#2a1550" stroke-width="3"/><path d="M20 21c0-2 3-2 3 .8 0 4-6.500 4.200-7.200-.6C15.200 14 25.500 12 28 20c2 7-5 11.500-11 10" fill="none" stroke="#8a3a10" stroke-width="3" stroke-linecap="round"/></svg><span id="hC">0</span></div>
+<div class="mc" aria-label="Caixes trencades"><svg viewBox="0 0 40 40"><rect x="6" y="7" width="28" height="28" rx="3" fill="#d99a55" stroke="#2a1550" stroke-width="3"/><path d="M8 16h24M8 26h24M9 33 31 9" stroke="#8a5230" stroke-width="3"/></svg><span id="hK">0</span></div><button id="bP" aria-label="Pausa"></button></div>
+<div id="av" role="status"></div>
+<div id="titol"><h1 aria-label="Mort de riure"><span class="a" aria-hidden="true">Mort</span><span class="b" aria-hidden="true">de</span><span class="c" aria-hidden="true">riure</span></h1>
+<div class="peu"><button class="gros" id="juga">Juga</button><p>La Mort s’ha adormit i la Dansa ja comença. Travessa Verges abans no s’acabi!</p></div></div>
+<div id="pausa" class="vel" hidden><div class="pan"><h2>Pausa</h2><p>La Dansa t’espera.</p><div class="f"><button class="gros" id="segueix">Continua</button><button class="sec" id="so">Treu el so</button><button class="sec" id="repeteix">Torna a començar</button></div></div></div>
+<div id="final" class="vel" hidden><div class="pan"><h2 id="fT"></h2><p id="fP"></p><dl><dt>Cargols</dt><dd id="f1"></dd><dt>Caixes</dt><dd id="f2"></dd><dt>Temps</dt><dd id="f3"></dd><dt>Desmuntada</dt><dd id="f4"></dd></dl><div class="f"><button class="gros" id="otra">Torna-hi</button></div></div></div>
+<div id="iris" aria-hidden="true"></div>
+<noscript>Aquest joc necessita JavaScript.</noscript>
+<script type="module" src="joc.js?c3b766aa"></script>
+</body></html>
