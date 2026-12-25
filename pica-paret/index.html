@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ca"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Pica paret</title>
+<meta name="description" content="Un, dos, tres, pica paret! Compta de cara a la paret, vigila l’ombra i gira’t just quan la Mort es mogui. Joc gravat, amb un sol dit i amb auca final.">
+<meta property="og:type" content="website"><meta property="og:title" content="Pica paret"><meta property="og:description" content="Un, dos, tres, pica paret! Compta de cara a la paret, vigila l’ombra i gira’t just quan la Mort es mogui. Joc gravat, amb un sol dit i amb auca final."><meta property="og:url" content="https://joancopla.github.io/grand-nemini-park/pica-paret/"><meta property="og:image" content="https://joancopla.github.io/grand-nemini-park/pica-paret/targeta.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ca_ES"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icona-192.png"><link rel="apple-touch-icon" href="icona-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pica paret"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="grenze-gotisch.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="grenze.woff2"><script>window.PRE={};if(window.fetch)["t.webp?05977d72","a.pk?2e309224"].forEach(function(f){(PRE[f]=fetch(f)).catch(function(){})})</script>
+<meta name="theme-color" content="#18120e">
+<style>
+@font-face{font-family:"Grenze Gotisch";font-weight:600;src:url(grenze-gotisch.woff2) format("woff2");font-display:block}@font-face{font-family:Grenze;font-weight:600;src:url(grenze.woff2) format("woff2");font-display:block}
+:root{--pap:#efe4cc;--tin:#18120e;--w:100vw}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--pap);color:var(--tin);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;font-family:Grenze,Georgia,serif;font-weight:600}
+body{display:flex;justify-content:center;align-items:center}
+canvas{display:block;touch-action:none;flex:none}
+#segur{position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#carrega{position:fixed;inset:0;display:grid;place-items:center;padding:0 32px;text-align:center;text-wrap:balance;color:var(--pap);background:var(--tin);font-size:24px;line-height:1.25}.llest #carrega:not([data-m]){display:none}
+button,a.b{font:600 21px/1 Grenze,Georgia,serif;color:var(--tin);background:var(--pap);border:3px solid var(--tin);border-radius:0;padding:12px 18px 14px;min-height:50px;box-sizing:border-box;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button.p{background:var(--tin);color:var(--pap)}button:active,a.b:active{transform:translateY(2px)}button:disabled{opacity:.6}
+button:focus-visible,a.b:focus-visible{outline:3px solid var(--tin);outline-offset:3px}
+#so{position:fixed;top:calc(env(safe-area-inset-top,0px) + 20px);right:calc(50% - var(--w)/2 + 22px);width:44px;height:44px;min-height:0;padding:0;border:0;background:none}
+#so svg{width:36px;height:36px}#so .x{display:none}#so.mut .x{display:block}#so.mut .o{display:none}
+#fi{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);width:min(calc(var(--w) - 56px),440px);transform:translate(-50%,130%);visibility:hidden;transition:transform .34s cubic-bezier(.2,.9,.3,1),visibility 0s .34s;background:var(--pap);border:4px solid var(--tin);outline:6px solid var(--pap);box-sizing:border-box;padding:14px 16px 16px;text-align:center}
+.final #fi{transform:translate(-50%,0);visibility:visible;transition:transform .34s cubic-bezier(.2,.9,.3,1)}
+#fi p{margin:0;line-height:1.15}#rod{font-size:19px;padding-bottom:10px!important;border-bottom:2px solid var(--tin);margin-bottom:10px!important}
+#res{font-family:'Grenze Gotisch',serif;font-size:44px;line-height:1!important}#res b{font-weight:600}#det{font-size:18px;margin-top:6px!important}#rec{font-size:18px}
+.bot{display:flex;gap:10px;margin-top:12px;justify-content:center;flex-wrap:wrap}.bot>*{flex:1 1 112px}#fi button{padding-left:8px;padding-right:8px;font-size:20px;white-space:nowrap}
+#full{position:fixed;inset:0;background:var(--tin);display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 100px);box-sizing:border-box}
+.auca #full{display:flex}#fulla{display:block;width:min(100%,560px);margin:auto;flex:none;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+#full .bot{position:fixed;left:0;right:0;bottom:0;margin:0;padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 14px);background:var(--tin);border-top:2px solid var(--pap)}#full .bot{flex-wrap:nowrap;gap:8px}#full .bot>*{flex:0 1 180px;font-size:19px;padding:10px 6px 12px;white-space:nowrap}#full .p{border-color:var(--pap)}[hidden]{display:none!important}
+@media (max-height:480px) and (orientation:landscape){#so{right:calc(50% - var(--w)/2 - 62px);top:12px}#fi{left:calc(50% + var(--w)/2 + 26px);width:min(300px,calc(50vw - var(--w)/2 - 44px));bottom:22px;transform:translate(0,130%)}.final #fi{transform:none}}
+@media (prefers-reduced-motion:reduce){#fi,.final #fi{transition:none}}
+</style></head><body>
+<div id="segur"></div>
+<canvas id="c" role="img" aria-label="Pica paret: aguanta el dit per comptar de cara a la paret i deixa’l anar quan vegis moure’s l’ombra de la Mort."></canvas>
+<button id="so"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 13h7l9-8v26l-9-8H4z" fill="#18120e" stroke="#efe4cc" stroke-width="3" paint-order="stroke" stroke-linejoin="round"/><g class="o" fill="none" stroke-linecap="round"><path d="M24 12q4 6 0 12M28 8q7 10 0 20" stroke="#efe4cc" stroke-width="7"/><path d="M24 12q4 6 0 12M28 8q7 10 0 20" stroke="#18120e" stroke-width="3.2"/></g><g class="x" fill="none" stroke-linecap="round"><path d="M25 13l8 10M33 13l-8 10" stroke="#efe4cc" stroke-width="8"/><path d="M25 13l8 10M33 13l-8 10" stroke="#18120e" stroke-width="3.6"/></g></svg></button>
+<div id="fi" role="dialog" aria-label="Final de la partida"><p id="rod">Un, dos, tres, pica paret:<br>la Mort ja t’ha fet l’ullet.</p><p id="res"></p><p id="det"></p><p id="rec"></p><div class="bot"><button id="torna" class="p">Torna-hi</button><button id="auca">La teva auca</button></div></div>
+<div id="full" role="dialog" aria-label="La teva auca"><img id="fulla" alt="Auca de la partida: una vinyeta gravada per a cada postura que has vist, amb el seu rodolí."><div class="bot"><button id="comp">Comparteix</button><a id="desa" class="b" download="auca-pica-paret.png">Desa-la</a><button id="tanca" class="p">Tanca</button></div></div>
+<div id="carrega" role="status">Mullant la planxa de tinta…</div>
+<script>
+window.avis=function(t){var e=document.getElementById('carrega');if(e.dataset.m)return;e.dataset.m=1;e.setAttribute('role','alert');e.textContent=t};
+addEventListener('error',function(){if(!document.body.classList.contains('llest'))avis('El joc no s’ha pogut obrir. Actualitza la pàgina o obre’l amb un altre navegador.')},true);
+</script>
+<script src="joc.js?ea453821"></script>
+<noscript>Aquest joc necessita JavaScript.</noscript>
+</body></html>
