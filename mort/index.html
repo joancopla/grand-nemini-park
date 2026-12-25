@@ -17,6 +17,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;tra
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:none}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #carrega{position:fixed;inset:0;display:grid;place-items:center;font-size:20px;opacity:1;transition:opacity .4s;pointer-events:none}.llest #carrega{opacity:0}
+body:not(.llest) .peu{visibility:hidden}#carrega.mal{padding:0 28px;text-align:center;line-height:1.35;text-wrap:balance}
 #iris{position:fixed;inset:0;pointer-events:none;display:grid;place-items:center;overflow:hidden;z-index:6}
 #iris:before{content:"";width:10px;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 200vmax #0f0822;transform:scale(calc(260vmax / 10px * 1));transform:scale(400);transition:transform .45s cubic-bezier(.3,0,.4,1)}#iris.t:before{transform:scale(0)}
 /* títol */
@@ -59,6 +60,12 @@ h1 span{display:block;-webkit-text-stroke:.055em #2a1550;paint-order:stroke fill
 <div id="pausa" class="vel" hidden><div class="pan"><h2>Pausa</h2><p>La Dansa t’espera.</p><div class="f"><button class="gros" id="segueix">Continua</button><button class="sec" id="so">Treu el so</button><button class="sec" id="repeteix">Torna a començar</button></div></div></div>
 <div id="final" class="vel" hidden><div class="pan"><h2 id="fT"></h2><p id="fP"></p><dl><dt>Cargols</dt><dd id="f1"></dd><dt>Caixes</dt><dd id="f2"></dd><dt>Temps</dt><dd id="f3"></dd><dt>Desmuntada</dt><dd id="f4"></dd></dl><div class="f"><button class="gros" id="otra">Torna-hi</button></div></div></div>
 <div id="iris" aria-hidden="true"></div>
+<script>
+// si no arrenca, que ho digui
+window.avis3d=function(t){var e=document.getElementById('carrega');if(document.body.classList.contains('llest')||e.className)return;e.className='mal';e.setAttribute('role','alert');e.textContent=t};
+addEventListener('error',function(){avis3d('El joc no s’ha pogut obrir. Actualitza la pàgina o obre’l amb un altre navegador.')},true);
+setTimeout(function(){avis3d('Està trigant molt. Mira la connexió i actualitza la pàgina.')},45000);
+</script>
 <noscript>Aquest joc necessita JavaScript.</noscript>
-<script type="module" src="joc.js?c3b766aa"></script>
+<script type="module" src="joc.js?9a1ec343"></script>
 </body></html>
