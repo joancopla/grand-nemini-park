@@ -5,6 +5,7 @@ Joc de plataformes i humor negre per al navegador, inspirat en la Dansa de la Mo
 **[Juga-hi](https://joancopla.github.io/grand-nemini-park/)**
 
 - Va amb ordinador i amb mòbil, millor de costat.
+- Tres nivells: fàcil, normal i difícil. Cada un té el seu rànquing.
 - **A partir de 16 anys**: hi ha sang de titella. Es pot treure amb «Sense sang». També hi ha flaixos de llum, que es treuen amb «Treu els flaixos».
 - Els personatges, els comerços, els polítics i les marques són inventats. Els carrers i les festes s'inspiren en Verges.
 - És una beta: hi haurà errors. Al joc hi ha un botó «Opina».
