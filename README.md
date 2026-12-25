@@ -22,7 +22,7 @@ Joc de plataformes i humor negre per al navegador, inspirat en la Dansa de la Mo
 
 ## Dades
 
-El joc guarda l'àlies i les marques al navegador. Posa-hi un àlies, no el teu nom complet.
+El joc guarda l'àlies, les marques de cada partida, el tipus d'aparell (mòbil o ordinador i mida de la pantalla) i les opinions en un full de càlcul de l'organitzador, per fer el rànquing i millorar la beta. Posa-hi un àlies, no el teu nom complet. Si vols que s'esborri el teu, demana-ho a qui t'ha passat el joc.
 
 ## Crèdits
 
