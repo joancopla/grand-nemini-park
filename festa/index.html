@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ca"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Festa Major dels Morts</title>
+<meta name="description" content="Tomba esquelets amb un fèmur, aguanta’n un castell amb el dit i talla’ls en l’aire quan facin llenya. Joc gravat, per jugar amb un sol dit.">
+<meta property="og:type" content="website"><meta property="og:title" content="Festa Major dels Morts"><meta property="og:description" content="Tomba esquelets amb un fèmur, aguanta’n un castell amb el dit i talla’ls en l’aire quan facin llenya. Joc gravat, per jugar amb un sol dit."><meta property="og:url" content="https://joancopla.github.io/grand-nemini-park/festa/"><meta property="og:image" content="https://joancopla.github.io/grand-nemini-park/festa/targeta.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ca_ES"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icona-192.png"><link rel="apple-touch-icon" href="icona-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Festa Major"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="grenze-gotisch.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="grenze.woff2"><script>window.PRE={};if(window.fetch)["a.pk?8b33254e"].forEach(function(f){(PRE[f]=fetch(f)).catch(function(){})})</script>
+<meta name="theme-color" content="#18120e">
+<style>
+@font-face{font-family:"Grenze Gotisch";font-weight:600;src:url(grenze-gotisch.woff2) format("woff2");font-display:block}@font-face{font-family:"Grenze";font-weight:600;src:url(grenze.woff2) format("woff2");font-display:block}
+:root{--pap:#efe4cc;--tin:#18120e;--w:100vw}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--pap);color:var(--tin);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;font-family:Grenze,Georgia,serif;font-weight:600}
+body{display:flex;justify-content:center;align-items:center}
+canvas{display:block;touch-action:none;flex:none}
+#segur{position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#carrega{position:fixed;inset:0;display:grid;place-items:center;padding:0 32px;text-align:center;text-wrap:balance;color:var(--pap);background:var(--tin);font-size:24px;line-height:1.25}.llest #carrega:not([data-m]){display:none}
+button,a.b{font:600 21px/1 Grenze,Georgia,serif;color:var(--tin);background:var(--pap);border:3px solid var(--tin);border-radius:0;padding:12px 18px 14px;min-height:50px;box-sizing:border-box;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button.p{background:var(--tin);color:var(--pap)}button:active,a.b:active{transform:translateY(2px)}button:disabled{opacity:.6}
+button:focus-visible,a.b:focus-visible{outline:3px solid var(--tin);outline-offset:3px}
+#so{position:fixed;top:calc(env(safe-area-inset-top,0px) + 20px);right:calc(50% - var(--w)/2 + 22px);width:44px;height:44px;min-height:0;padding:0;border:0;background:none}
+#so svg{width:36px;height:36px}#so .x{display:none}#so.mut .x{display:block}#so.mut .o{display:none}
+#enrere{position:fixed;top:calc(env(safe-area-inset-top,0px) + 20px);left:calc(50% - var(--w)/2 + 22px);width:44px;height:44px;min-height:0;padding:0;border:0;background:none;display:none}.joc #enrere{display:block}#foto{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + var(--k,.36px)*275);display:none;background:var(--tin);color:var(--pap);outline:3px solid var(--pap);font-size:20px;min-height:46px;padding:9px 18px 12px}.final #foto{display:block}#foto:active{transform:translateX(-50%) translateY(2px)}
+#full{position:fixed;inset:0;background:var(--tin);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px calc(env(safe-area-inset-bottom,0px) + 14px);box-sizing:border-box}.auca #full{display:flex}#fulla{display:block;min-height:0;max-width:100%;flex:0 1 auto;object-fit:contain;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto;touch-action:auto}#full .bot{display:flex;gap:10px;justify-content:center;width:100%;flex:none}#full .bot>*{flex:0 1 170px;font-size:19px;padding:10px 6px 12px;white-space:nowrap}#full .p{border-color:var(--pap)}#desar{margin:0;color:var(--pap);font-size:17px;text-align:center;flex:none}[hidden]{display:none!important}#enrere svg{width:36px;height:36px}
+@media (max-height:480px) and (orientation:landscape){#so{right:calc(50% - var(--w)/2 - 62px);top:12px}#enrere{left:calc(50% - var(--w)/2 - 62px);top:12px}}
+</style></head><body>
+<div id="segur"></div>
+<canvas id="c" role="img" aria-label="Festa Major dels Morts: tomba esquelets amb un fèmur, aguanta’n un castell i talla’ls en l’aire quan cauen."></canvas>
+<button id="so"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 13h7l9-8v26l-9-8H4z" fill="#18120e" stroke="#efe4cc" stroke-width="3" paint-order="stroke" stroke-linejoin="round"/><g class="o" fill="none" stroke-linecap="round"><path d="M24 12q4 6 0 12M28 8q7 10 0 20" stroke="#efe4cc" stroke-width="7"/><path d="M24 12q4 6 0 12M28 8q7 10 0 20" stroke="#18120e" stroke-width="3.2"/></g><g class="x" fill="none" stroke-linecap="round"><path d="M25 13l8 10M33 13l-8 10" stroke="#efe4cc" stroke-width="8"/><path d="M25 13l8 10M33 13l-8 10" stroke="#18120e" stroke-width="3.6"/></g></svg></button>
+<button id="enrere" aria-label="Torna a triar joc"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M20 5L6 18l14 13v-8h11V13H20z" fill="#18120e" stroke="#efe4cc" stroke-width="3" paint-order="stroke" stroke-linejoin="round"/></svg></button>
+<button id="foto">La foto</button>
+<div id="full" role="dialog" aria-label="La foto de la partida"><img id="fulla" alt="Cartell de la Festa Major dels Morts amb el castell més alt de la partida."><p id="desar" hidden>Mantén el dit sobre la foto per desar-la.</p><div class="bot"><button id="comp">Comparteix</button><a id="desa" class="b" download="festa-major-dels-morts.png">Desa-la</a><button id="tanca" class="p">Tanca</button></div></div>
+<div id="carrega" role="status">Mullant la planxa de tinta…</div>
+<script>
+window.avis=function(t){var e=document.getElementById('carrega');if(e.dataset.m)return;e.dataset.m=1;e.setAttribute('role','alert');e.textContent=t};
+addEventListener('error',function(){if(!document.body.classList.contains('llest'))avis('El joc no s’ha pogut obrir. Actualitza la pàgina o obre’l amb un altre navegador.')},true);
+</script>
+<script src="joc.js?95b8c0b8"></script>
+<noscript>Aquest joc necessita JavaScript.</noscript>
+</body></html>
