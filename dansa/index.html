@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>La Dansa de la Mort</title>
 <meta name="description" content="Joc de ritme 3D en català inspirat en la Dansa de la Mort de Verges. Portes la Dalla, el capdanser de cinc esquelets en creu, i segueixes els tocs del tabal amb tres tecles o botons. Carrer medieval de nit amb lluna, fum, torxes i cargols encesos que s'apaguen si perds el pas. Té un mode per mirar la dansa sola.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@400;600&family=Grenze:wght@400;600&display=swap">
+<style>@font-face{font-family:"Grenze Gotisch";font-weight:400;src:url(../grenze-gotisch-400.woff2) format("woff2");font-display:swap}@font-face{font-family:"Grenze Gotisch";font-weight:600;src:url(../grenze-gotisch-600.woff2) format("woff2");font-display:swap}@font-face{font-family:"Grenze";font-weight:400;src:url(../grenze-400.woff2) format("woff2");font-display:swap}@font-face{font-family:"Grenze";font-weight:600;src:url(../grenze-600.woff2) format("woff2");font-display:swap}</style>
 <style>
 :root{color-scheme:dark;--bg:#0a0908;--ink:#f3e8d0;--soft:#c9b997;--fire:#ffab3d;--blood:#c2452d}
 *{box-sizing:border-box;min-width:0}
@@ -58,8 +58,8 @@ button:hover{background:#3a2a18}button:focus-visible{outline:3px solid #fff;outl
   <div class="row"><button class="main" id="again">Torna-hi</button><button id="toMenu">Menú</button></div></section>
 
 <script type="importmap">{"imports":{
-"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
-"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+"three":"../three.module.min.js",
+"three/addons/":"../jsm/"}}</script>
 <script type="module">
 const $ = id => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
