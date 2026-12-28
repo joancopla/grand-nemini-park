@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>La plaça de nit</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Un passeig de nit per la plaça de Verges, entre la Dansa de la Mort. Al mòbil o a l’ordinador, sense instal·lar res.">
+<meta property="og:type" content="website"><meta property="og:title" content="La plaça de nit"><meta property="og:description" content="Un passeig de nit per la plaça de Verges, entre la Dansa de la Mort. Al mòbil o a l’ordinador, sense instal·lar res.">
+<meta property="og:url" content="https://joancopla.github.io/grand-nemini-park/placa/"><meta property="og:image" content="https://joancopla.github.io/grand-nemini-park/placa/targeta.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ca_ES"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0818"><link rel="icon" href="icona-192.png"><link rel="apple-touch-icon" href="icona-192.png">
+<style>
+@font-face{font-family:"IM Fell DW Pica SC";font-weight:400;src:url(fell.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Saira Semi Condensed";font-weight:400;src:url(saira-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Saira Semi Condensed";font-weight:600;src:url(saira-600.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--nit:#0c0818;--foc:#ff9b3e;--os:#f1e7d2;--lila:#2a1c4e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--nit);color:var(--os);font:16px/1.4 "Saira Semi Condensed",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--foc);outline-offset:2px}
+h1{position:fixed;left:16px;top:12px;margin:0;font:400 clamp(24px,5vw,34px)/1.05 "IM Fell DW Pica SC",serif;text-shadow:0 2px 14px #000;pointer-events:none}
+#carrega{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:var(--nit);z-index:5;transition:opacity .7s}
+#carrega p{margin:0;font-size:17px}
+#barra{width:min(260px,70vw);height:6px;background:var(--lila);border-radius:3px;overflow:hidden}
+#barra i{display:block;height:100%;width:0;background:var(--foc)}
+#panell{position:fixed;left:0;right:0;bottom:0;padding:10px 12px 12px;background:linear-gradient(#0c081800,#0c0818d9 34%);display:grid;gap:8px;justify-items:center}
+.fila{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;max-width:900px}
+.fila button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #f1e7d255;background:#1a1130cc;cursor:pointer}
+.fila button[aria-pressed=true]{background:var(--os);color:#1a1022;border-color:var(--os);font-weight:600}
+.qui button{border-color:transparent;background:#0c081899;padding:0 11px}
+.qui button[aria-pressed=true]{background:var(--foc);border-color:var(--foc);color:#200d02}
+label{display:flex;align-items:center;gap:12px;min-height:44px;width:min(420px,100%);justify-content:center}
+input[type=range]{flex:1;min-width:120px;height:44px;margin:0;background:none;appearance:none;-webkit-appearance:none}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#f1e7d266}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#f1e7d266}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--foc);border:0}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--foc);border:0}
+#plega{position:fixed;right:12px;top:12px;min-width:44px;height:44px;padding:0 14px;border-radius:22px;border:1px solid #f1e7d255;background:#0c0818b0;cursor:pointer}
+body.net #panell,body.net h1{display:none}
+@media(max-width:620px){#panell{gap:6px;padding:8px 0 10px;justify-items:stretch}.fila{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:0 10px;scrollbar-width:none}.fila::-webkit-scrollbar{display:none}.fila button{flex:none;padding:0 13px;font-size:15px}label{width:auto;padding:0 14px}}
+#vel{position:fixed;inset:0;background:#06040f;opacity:0;pointer-events:none;transition:opacity .24s}#vel.hi{opacity:1}
+body.net #panell{display:none}
+#camina{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:76px;height:76px;border-radius:50%;border:1px solid #f1e7d266;background:#1a1130a6;display:grid;place-items:center;touch-action:none;cursor:pointer;-webkit-touch-callout:none}
+#camina.on{background:var(--foc);color:#200d02;border-color:var(--foc)}body:not(.net) #camina{display:none}
+#pista{position:fixed;left:50%;bottom:112px;transform:translateX(-50%);margin:0;padding:7px 16px;border-radius:18px;background:#0c0818b3;pointer-events:none;transition:opacity .6s;text-align:center;width:max-content;max-width:88vw}#pista.fora{opacity:0}
+@media(max-height:480px){#camina{left:auto;right:18px;transform:none}#pista{bottom:18px}}
+</style>
+</head>
+<body class="net">
+<canvas id="tela" aria-label="La plaça de Verges de nit. Arrossega per mirar i toca a terra per caminar-hi." tabindex="0"></canvas>
+<div id="vel"></div>
+<h1>La plaça de nit</h1>
+<button id="plega" aria-expanded="false" aria-controls="panell">Opcions</button>
+<p id="pista">Arrossega per mirar i toca a terra per <span style="white-space:nowrap">caminar-hi</span></p>
+<button id="camina" aria-label="Camina endavant mentre el premis; llisca el dit per girar"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 4l7 8h-4.4v8H9.4v-8H5z" fill="currentColor"/></svg></button>
+<div id="panell">
+  <div class="fila qui" id="qui" role="group" aria-label="Porta'm a"></div>
+  <div class="fila" id="capes" role="group" aria-label="Com es mouen els ninots"></div>
+  <label for="quant">Quant es mouen <input type="range" id="quant" min="0" max="3" step="0.1" value="1"> <output id="quantv">natural</output></label>
+</div>
+<div id="carrega"><p id="avis">Encenent les torxes…</p><div id="barra"><i></i></div></div>
+<script type="importmap">{"imports":{"three":"../three.module.min.js"}}</script>
+<script type="module" src="./mirador.js?v=1"></script>
+</body>
+</html>
