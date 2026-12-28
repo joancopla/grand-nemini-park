@@ -1,12 +1,12 @@
 // Els cinc ninots davant del portal, movent-se en temps real.
 import * as THREE from 'three';
-import { placa, AIRE, LLUNA } from './placa.js?v=1';
-import { Rig, FIG, ZERO, mm, mv, tr, sub, add, cross, dot, nz, eul, rot, ID } from './rig.js?v=1';
+import { placa, AIRE, LLUNA } from './placa.js?v=2';
+import { Rig, FIG, ZERO, mm, mv, tr, sub, add, cross, dot, nz, eul, rot, ID } from './rig.js?v=2';
 const $ = i => document.getElementById(i), quiet = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 // ——— fitxers ———
 const barra = document.querySelector('#barra i'); let rebut = 0; const TOTAL = 21.7e6;
-const baixa = async u => { const r = await fetch(u + '?v=1'); if (!r.ok) throw Error(u + ' ' + r.status); const l = r.body.getReader(), p = []; for (;;) { const { done, value } = await l.read(); if (done) break; p.push(value); rebut += value.length; barra.style.width = Math.min(98, 100 * rebut / TOTAL) + '%'; } return new Blob(p); };
+const baixa = async u => { const r = await fetch(u + '?v=2'); if (!r.ok) throw Error(u + ' ' + r.status); const l = r.body.getReader(), p = []; for (;;) { const { done, value } = await l.read(); if (done) break; p.push(value); rebut += value.length; barra.style.width = Math.min(98, 100 * rebut / TOTAL) + '%'; } return new Blob(p); };
 // alguns navegadors no saben girar la imatge en llegir-la: es comprova un cop i, si cal, es gira a mà
 let gira = null; const saGirar = () => gira ||= (async () => { try { const c = document.createElement('canvas'); c.width = 1; c.height = 2; const x = c.getContext('2d'); x.fillStyle = '#f00'; x.fillRect(0, 0, 1, 1); x.fillStyle = '#00f'; x.fillRect(0, 1, 1, 1); const i = await createImageBitmap(await new Promise(r => c.toBlob(r)), { imageOrientation: 'flipY', premultiplyAlpha: 'none' }); x.clearRect(0, 0, 1, 2); x.drawImage(i, 0, 0); return x.getImageData(0, 0, 1, 1).data[2] > 128; } catch (e) { return false; } })();
 const textura = async (u, color, extra = {}) => { const b = await baixa(u); let im; if (await saGirar()) im = await createImageBitmap(b, { imageOrientation: 'flipY', premultiplyAlpha: 'none' }); else { const i = await createImageBitmap(b); im = document.createElement('canvas'); im.width = i.width; im.height = i.height; const x = im.getContext('2d'); x.translate(0, i.height); x.scale(1, -1); x.drawImage(i, 0, 0); } const t = new THREE.Texture(im); t.flipY = false; t.colorSpace = color ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 4; Object.assign(t, extra); t.needsUpdate = true; return t; };
@@ -18,7 +18,7 @@ const m4 = (R, t) => new THREE.Matrix4().set(R[0], R[1], R[2], t[0], R[3], R[4],
 async function main() {
   const [dj, dr, robaC, robaN, band, manec, rell, mascN, mascA, mascB] = await Promise.all([baixa('./dades.json').then(b => b.text()).then(JSON.parse), baixa('./drap.json').then(b => b.text()).then(JSON.parse), textura('./roba_c.webp', 1), textura('./roba_n.webp', 0), textura('./bandera.webp', 1), textura('./manec.webp', 0), textura('./rellotge.webp', 1), textura('./masc_n.webp', 0), textura('./masc_a.webp', 1), textura('./masc_b.webp', 1)]);
   const bin = b64(dj.bin), A = ([o, n, t]) => new ARR[t](bin, o, n), at = (d, k, n = false) => new THREE.BufferAttribute(A(d), k, n);
-  const R = new THREE.WebGLRenderer({ canvas: $('tela'), antialias: true, powerPreference: 'high-performance' }); R.toneMapping = THREE.AgXToneMapping; R.toneMappingExposure = 1.25; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  let R; try { R = new THREE.WebGLRenderer({ canvas: $('tela'), antialias: true, powerPreference: 'high-performance' }); } catch (e) { throw Object.assign(e, { sense3d: 1 }); } R.toneMapping = THREE.AgXToneMapping; R.toneMappingExposure = 1.25; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
   const E = new THREE.Scene(), C = new THREE.PerspectiveCamera(60, 1, .06, 420); C.up.set(0, 0, 1); E.background = new THREE.Color(0x05040d);
 
   // reflexos: una esfera petita amb la plaça blava, el lila de la dreta i el foc del túnel
@@ -122,4 +122,4 @@ async function main() {
   const volta = n => { const q = n - ant, quiet_ = n - mov > 7000 && !anem && !polze; if (q < (quiet_ ? 31 : 15.2)) return; const dt = Math.min(.05, q / 1000); ant = n; if (!quiet_ && q < 400) { lent += ((q > 27 ? 1 : 0) - lent) * .02; if (lent > .7 && dpr > .55) { dpr *= .82; escala.v = dpr; lent = .2; mida(); if (dpr < .7) km = 0; } } t += dt; mou(t, dt); pinta(); }; mou(0, .001); pinta(); barra.style.width = '100%';
   self.prova = { pinta, mira_: v => km = v, mou, R, E, C, obj, cam, K, colla, ves, PL, LLOCS, salta: (x, y, g, e) => { Object.assign(obj, { x, y, g, e }); Object.assign(cam, { x, y, g, e, h: PL.alcada(x, y) }); anem = null; }, llums: { clau, cel, lila, contra }, atura: () => R.setAnimationLoop(null), quant: v => quant = v }; const cr = $('carrega'); cr.style.opacity = 0; setTimeout(() => cr.remove(), 750); if (quiet) { quant = .5; $('quant').value = .5; $('quantv').textContent = 'poc'; } R.setAnimationLoop(volta);
 }
-main().catch(e => { console.error(e); $('avis').textContent = 'No s\'ha pogut carregar la plaça. Torna a obrir la pàgina.'; });
+main().catch(e => { console.error(e); $('avis').textContent = e.sense3d ? 'Aquest navegador no ha pogut obrir el 3D. Tanca altres pestanyes i torna-hi, o prova-ho amb un altre navegador.' : 'No s\'ha pogut carregar la plaça. Torna a obrir la pàgina.'; $('avis').style.cssText = 'max-width:min(24em,84vw);text-align:center'; });
