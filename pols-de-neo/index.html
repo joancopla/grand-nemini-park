@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pols de neó</title>
+
+<meta name="description" content="Condueix una moto de llum i esquiva els murs al ritme de la música. S’hi pot carregar una cançó pròpia.">
+<meta property="og:type" content="website"><meta property="og:title" content="Pols de neó"><meta property="og:description" content="Condueix una moto de llum i esquiva els murs al ritme de la música. S’hi pot carregar una cançó pròpia."><meta property="og:url" content="https://joancopla.github.io/grand-nemini-park/pols-de-neo/"><meta property="og:image" content="https://joancopla.github.io/grand-nemini-park/pols-de-neo/targeta.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ca_ES"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icona-192.png"><link rel="apple-touch-icon" href="icona-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pols de neó"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>@font-face{font-family:"Saira";font-weight:400;src:url(saira-400.woff2) format("woff2");font-display:swap}@font-face{font-family:"Saira";font-weight:600;src:url(saira-600.woff2) format("woff2");font-display:swap}@font-face{font-family:"Saira Extra Condensed";font-weight:300;src:url(saira-extra-condensed-300.woff2) format("woff2");font-display:swap}@font-face{font-family:"Saira Extra Condensed";font-weight:600;src:url(saira-extra-condensed-600.woff2) format("woff2");font-display:swap}</style>
+<style>
+:root{color-scheme:dark;--bg:#02070b;--ink:#e6f8fc;--soft:#9fc3cd;--cyan:#7fe9ff;--hot:#ff7a2e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Saira,system-ui,sans-serif;overflow:hidden}
+h1,h2{font-family:"Saira Extra Condensed",Saira,sans-serif;font-weight:300;line-height:1;margin:0}
+button,.btn{font:600 16px/1.2 Saira,sans-serif;min-height:46px;padding:12px 20px;border:1px solid #7fe9ff88;background:#04141bcc;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;border-radius:3px}
+button:hover,.btn:hover{background:#0b3340}
+button:focus-visible,.btn:focus-within{outline:3px solid #fff;outline-offset:2px}
+.main{background:var(--cyan);color:#02151b;border-color:var(--cyan)}.main:hover{background:#fff}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.panel{position:fixed;inset:auto 0 0 0;padding:60px clamp(20px,5vw,64px) clamp(20px,4vh,44px);background:linear-gradient(#02070b00,#02070bb0 60%)}
+.panel h1,.panel h2{font-size:clamp(46px,9vw,88px)}
+.panel p{margin:8px 0 18px;max-width:56ch;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.btn input{position:absolute;opacity:0;width:1px;height:1px}
+#msg{min-height:1.5em;margin:12px 0 0;color:var(--ink)}
+</style>
+<canvas id="c" aria-label="Pista de neó en 3D"></canvas>
+
+<section class="panel" id="menu">
+  <h1>Pols de neó</h1>
+  <p>Els murs taronja arriben al ritme de la música. Canvia de carril amb ← → (o toca la meitat esquerra o dreta de la pantalla) i recull els cristalls: cada 15 seguits recuperes un escut.</p>
+  <div class="row">
+    <button class="main" id="play">Juga</button>
+    <label class="btn">Carrega una cançó<input type="file" id="file" accept="audio/*"></label>
+    <button id="visuals">Mode visuals</button>
+  </div>
+  <p id="msg" role="status">Carregant el 3D…</p>
+</section>
+
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;padding:18px clamp(16px,3vw,34px);display:flex;justify-content:space-between;align-items:flex-start}
+#score{font:300 clamp(44px,8vw,72px)/.9 "Saira Extra Condensed",sans-serif;font-variant-numeric:tabular-nums}
+#mult{color:var(--cyan);font-weight:600}
+#lives{display:flex;gap:6px;justify-content:flex-end;margin-bottom:12px}
+#lives i{width:26px;height:9px;background:var(--cyan);transform:skewX(-20deg)}#lives i.off{background:#24424b}
+#hud button{pointer-events:auto}
+#bar{position:fixed;left:0;top:0;height:3px;background:var(--cyan);width:100%;transform-origin:0 0;transform:scaleX(0)}
+#hit{position:fixed;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 140px 30px var(--hot)}
+</style>
+<div id="hit"></div>
+<div id="hud" hidden>
+  <div id="bar"></div>
+  <div><div id="score">0</div><div id="mult">×1</div></div>
+  <div><div id="lives" aria-label="Escuts"><i></i><i></i><i></i></div><button id="pauseB">Pausa</button></div>
+</div>
+
+<section class="panel" id="end" hidden>
+  <h2 id="endT"></h2>
+  <p id="endP"></p>
+  <div class="row"><button class="main" id="again">Torna-hi</button><button id="toMenu">Menú</button></div>
+</section>
+
+<script type="importmap">{"imports":{
+"three":"../three.module.min.js",
+"three/addons/":"../jsm/"}}</script>
+<script type="module">
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- Paràmetres fàcils de tocar ---------- */
+const SPEED = 44;        // unitats per segon
+const LANE = 3;          // amplada de carril (n'hi ha 5)
+const VIEW = 230;        // fins on es veu
+const COL = { bg:0x02070b, player:0x7fe9ff, wall:0xff5a14, city:0x1fa6c4, gem:0xf4ffff };
+
+let THREE, EffectComposer, RenderPass, UnrealBloomPass, OutputPass;
+try {
+  THREE = await import('three');
+  [{EffectComposer},{RenderPass},{UnrealBloomPass},{OutputPass}] = await Promise.all([
+    import('three/addons/postprocessing/EffectComposer.js'),
+    import('three/addons/postprocessing/RenderPass.js'),
+    import('three/addons/postprocessing/UnrealBloomPass.js'),
+    import('three/addons/postprocessing/OutputPass.js')]);
+} catch (e) { $('msg').textContent = 'No s’ha pogut carregar el motor 3D. Revisa la connexió i recarrega la pàgina.'; throw e; }
+
+/* ---------- Escena ---------- */
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas:$('c'), antialias:true, powerPreference:'high-performance' }); }
+catch (e) { $('msg').textContent = 'Aquest navegador no té activat el 3D (WebGL).'; throw e; }
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(COL.bg);
+const cam = new THREE.PerspectiveCamera(62, 1, .1, 600);
+scene.add(new THREE.HemisphereLight(0x9feaff, 0x05222c, 1.6));
+const key = new THREE.DirectionalLight(0xc8f5ff, 2.2); key.position.set(4, 9, 6); scene.add(key);
+
+// Uniforms compartits: tots els shaders "senten" la música a través d'aquests valors
+const specData = new Uint8Array(64);
+const specTex = new THREE.DataTexture(specData, 64, 1, THREE.RedFormat);
+specTex.magFilter = specTex.minFilter = THREE.LinearFilter;
+const U = { uScroll:{value:0}, uKick:{value:0}, uAge:{value:9}, uBass:{value:0}, uX:{value:0},
+            uSpec:{value:specTex}, uBg:{value:new THREE.Color(COL.bg)} };
+
+/* Terra: graella que corre + ona de llum a cada cop */
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(420, 320), new THREE.ShaderMaterial({ uniforms:U,
+  vertexShader:`varying vec3 w; void main(){ vec4 p=modelMatrix*vec4(position,1.); w=p.xyz; gl_Position=projectionMatrix*viewMatrix*p; }`,
+  fragmentShader:`varying vec3 w; uniform float uScroll,uKick,uAge,uBass,uX; uniform vec3 uBg;
+  float line(float v,float s,float k){ float g=v/s; float f=fwidth(g); float d=abs(fract(g-.5)-.5); return (1.-smoothstep(k/s,k/s+f*1.5,d))*clamp(1.-f*1.6,0.,1.); }
+  void main(){
+    float z=w.z-uScroll, d=max(0.,-w.z), ax=abs(w.x);
+    float track=1.-step(7.55,ax);
+    vec3 c=vec3(.0012,.006,.009)+vec3(0.,.012,.017)*track;
+    float g=max(line(w.x,6.,.03),line(z,6.,.03));
+    c+=vec3(.01,.17,.23)*g*(1.-track)*(.5+uBass*1.3);
+    c+=vec3(.02,.2,.27)*line(w.x-1.5,3.,.03)*track*.8;
+    c+=vec3(.02,.2,.27)*line(z,12.,.05)*track*.35;
+    c+=vec3(.25,1.5,1.9)*(1.-smoothstep(.05,.13,abs(ax-7.6)))*(.7+uKick*.9);
+    float wave=exp(-pow((d-uAge*120.)/7.,2.))*exp(-uAge*1.6);
+    c+=vec3(.03,.4,.52)*wave*(.25+g);
+    vec2 b=vec2(w.x-uX,(w.z)*.45);
+    c+=vec3(.07,.42,.52)*exp(-dot(b,b)*.55)*.7;
+    c=mix(uBg,c,exp(-d*d*.00009)*exp(-ax*.012));
+    gl_FragColor=vec4(c,1.); }` }));
+floor.rotation.x = -Math.PI/2; floor.position.z = -130; scene.add(floor);
+
+/* Caixes amb arestes de llum: un sol shader per a ciutat, arcs i murs */
+function boxes(n, color, fill, edge) {
+  const m = new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1), new THREE.ShaderMaterial({
+    uniforms:{ ...U, uC:{value:new THREE.Color(color)}, uFill:{value:fill}, uE:{value:edge}, uGain:{value:1} },
+    vertexShader:`varying vec2 a,b; varying float d; void main(){
+      vec3 s=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz)), n=abs(normal);
+      b=n.x>.5?s.zy:n.y>.5?s.xz:s.xy; a=uv*b;
+      vec4 p=modelViewMatrix*instanceMatrix*vec4(position,1.); d=-p.z; gl_Position=projectionMatrix*p; }`,
+    fragmentShader:`varying vec2 a,b; varying float d; uniform vec3 uC,uBg; uniform float uFill,uE,uGain,uKick;
+      void main(){ vec2 q=min(a,b-a); float e=min(q.x,q.y), f=fwidth(e);
+        float l=1.-smoothstep(uE,uE+f*1.5+.01,e);
+        float s=(1.-smoothstep(.05,.05+fwidth(a.y)*1.5,abs(fract(a.y/2.2)-.5)*2.2))*clamp(1.-fwidth(a.y)*.7,0.,1.);
+        vec3 c=uC*(l*1.7+uFill*(.35+.65*a.y/max(b.y,.01))+s*uFill*.7)*uGain*(.75+uKick*.45)+vec3(.001,.005,.007);
+        gl_FragColor=vec4(mix(uBg,c,exp(-d*d*.00006)),1.); }` }), n);
+  m.frustumCulled = false; m.count = 0; scene.add(m); return m;
+}
+const city = boxes(200, COL.city, .02, .055); city.material.uniforms.uGain.value = .55;
+const arcs = boxes(18, COL.player, .25, .07);
+const walls = boxes(140, COL.wall, .3, .09); walls.material.uniforms.uGain.value = 1.5;
+
+const gems = new THREE.InstancedMesh(new THREE.OctahedronGeometry(.55), new THREE.MeshBasicMaterial({ color:COL.gem }), 120);
+gems.frustumCulled = false; gems.count = 0; scene.add(gems);
+
+/* Anell d'espectre a l'horitzó */
+const ring = new THREE.Mesh(new THREE.PlaneGeometry(190,190), new THREE.ShaderMaterial({ uniforms:U, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+  vertexShader:`varying vec2 v; void main(){ v=uv*2.-1.; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader:`varying vec2 v; uniform sampler2D uSpec; uniform float uKick,uBass;
+    void main(){ float r=length(v), a=abs(atan(v.x,v.y))/3.14159, n=72.;
+      float s=texture2D(uSpec,vec2((floor(a*n)+.5)/n*.85,.5)).r;
+      float bar=smoothstep(.5,.42,abs(fract(a*n)-.5)*1.25)*step(.56,r)*step(r,.58+s*.38);
+      float c=exp(-pow((r-.53)/.009,2.))*(1.1+uKick), g=exp(-abs(r-.53)*9.)*(.1+uBass*.16);
+      gl_FragColor=vec4(vec3(.32,.85,1.)*(bar*(.25+s*.7)+c)+vec3(.04,.4,.52)*g,1.)*smoothstep(1.,.9,r); }` }));
+ring.position.set(0, 34, -290); scene.add(ring);
+
+/* Pols en suspensió: dona sensació de velocitat */
+const DN = 420, dPos = new Float32Array(DN*3);
+for (let i=0;i<DN;i++) { const s=Math.random()<.5?-1:1; dPos.set([s*(8+Math.random()*45), .5+Math.random()*26, -Math.random()*200], i*3); }
+const dust = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(dPos,3)),
+  new THREE.PointsMaterial({ color:0x67cfe6, size:.16, transparent:true, opacity:.75 })); dust.frustumCulled=false; scene.add(dust);
+
+/* ---------- Moto (feta només amb codi) ---------- */
+const bike = new THREE.Group(); scene.add(bike);
+const wheels = [];
+{
+  const dark = new THREE.MeshStandardMaterial({ color:0x14242b, metalness:.75, roughness:.32 });
+  const suit = new THREE.MeshStandardMaterial({ color:0x0b1519, metalness:.2, roughness:.55 });
+  const glow = new THREE.MeshBasicMaterial({ color:new THREE.Color(COL.player).multiplyScalar(1.5) });
+  const tail = new THREE.MeshBasicMaterial({ color:new THREE.Color(0xffffff).multiplyScalar(1.6) });
+  const add = (g,m,x,y,z,rx=0,ry=0,rz=0,to=bike) => { const o=new THREE.Mesh(g,m); o.position.set(x,y,z); o.rotation.set(rx,ry,rz); to.add(o); return o; };
+  for (const z of [-1.45, 1.3]) {
+    const w = new THREE.Group(); w.position.set(0,.72,z); bike.add(w); wheels.push(w);
+    add(new THREE.TorusGeometry(.52,.2,14,36), dark, 0,0,0, 0,Math.PI/2,0, w);
+    for (const s of [-1,1]) add(new THREE.TorusGeometry(.42,.035,8,40), glow, s*.17,0,0, 0,Math.PI/2,0, w);
+  }
+  // Perfil lateral del carenat, extrudit
+  const p = new THREE.Shape(); p.moveTo(-1.75,.95); p.quadraticCurveTo(-1.5,1.42,-.75,1.45); p.lineTo(.25,1.15); p.lineTo(1.45,1.42); p.lineTo(1.75,1.28);
+  p.lineTo(1.05,.95); p.lineTo(.6,.5); p.lineTo(-.7,.5); p.lineTo(-1.05,.98); p.closePath();
+  const body = new THREE.ExtrudeGeometry(p, { depth:.42, bevelEnabled:true, bevelSize:.07, bevelThickness:.09, bevelSegments:3 });
+  body.translate(0,0,-.21); add(body, dark, 0,0,0, 0,-Math.PI/2,0);
+  for (const s of [-1,1]) {
+    const c = new THREE.CatmullRomCurve3([[-1.5,1.1],[-.8,1.28],[.2,.98],[1.45,1.3]].map(([z,y])=>new THREE.Vector3(s*.31,y,z)));
+    add(new THREE.TubeGeometry(c,24,.028,6), glow, 0,0,0);
+    add(new THREE.CapsuleGeometry(.1,.62,4,8), suit, s*.32,1.02,.35, .95);            // cames
+    add(new THREE.CapsuleGeometry(.075,.7,4,8), suit, s*.33,1.6,-.62, -1.05,0,s*.12); // braços
+    add(new THREE.BoxGeometry(.05,.05,.5), glow, s*.2,1.93,.05, .42);                 // línies del vestit
+  }
+  add(new THREE.CapsuleGeometry(.24,.75,6,14), suit, 0,1.68,.05, -1.12);  // tors ajupit
+  add(new THREE.SphereGeometry(.25,20,14), dark, 0,2.02,-.62);            // casc
+  add(new THREE.TorusGeometry(.2,.02,6,28), glow, 0,2.05,-.42);
+  add(new THREE.BoxGeometry(.46,.06,.05), tail, 0,1.4,1.62);
+}
+
+/* Estela de llum: cinta vertical que recorda per on ha passat la moto */
+const TN = 48, trailGeo = new THREE.BufferGeometry(), tp = new Float32Array(TN*6), ta = new Float32Array(TN*2), ti = [];
+for (let i=0;i<TN;i++) { ta[i*2]=ta[i*2+1]=1-i/(TN-1); if (i<TN-1) ti.push(i*2,i*2+1,i*2+2,i*2+1,i*2+3,i*2+2); }
+trailGeo.setAttribute('position', new THREE.BufferAttribute(tp,3)); trailGeo.setAttribute('a', new THREE.BufferAttribute(ta,1)); trailGeo.setIndex(ti);
+const trail = new THREE.Mesh(trailGeo, new THREE.ShaderMaterial({ transparent:true, depthWrite:false, side:THREE.DoubleSide, blending:THREE.AdditiveBlending,
+  vertexShader:`attribute float a; varying float k,y; void main(){ k=a; y=position.y; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader:`varying float k,y; void main(){ float e=smoothstep(.82,.95,y); gl_FragColor=vec4(vec3(.2,.82,1.)*(.22+e*1.3)*k,1.); }` }));
+trail.frustumCulled = false; scene.add(trail);
+const past = []; // [scroll, x]
+
+/* ---------- Postprocés i mida ---------- */
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, cam));
+const bloom = new UnrealBloomPass(new THREE.Vector2(256,256), .5, .5, .3); composer.addPass(bloom);
+composer.addPass(new OutputPass());
+let ratio = Math.min(devicePixelRatio||1, 1.75), baseFov = 62, camZ = 9.5;
+function size() {
+  const w=innerWidth, h=innerHeight; if (!w||!h) return;
+  cam.aspect = w/h; baseFov = w<h ? 80 : 60; camZ = w<h ? 11 : 9;
+  renderer.setPixelRatio(ratio); renderer.setSize(w,h,false); composer.setPixelRatio(ratio); composer.setSize(w,h);
+}
+addEventListener('resize', size); size();
+
+/* ---------- Música ---------- */
+let AC, analyser, freq, src, startAt = 0, song = null, custom = null;
+function audio() {
+  if (!AC) { AC = new (window.AudioContext||window.webkitAudioContext)(); analyser = AC.createAnalyser(); analyser.fftSize = 2048; analyser.smoothingTimeConstant = .72;
+    freq = new Uint8Array(analyser.frequencyBinCount); analyser.connect(AC.destination); }
+  return AC.resume();
+}
+
+// Cançó pròpia de la demo, sintetitzada nota a nota (32 compassos a 112 BPM)
+async function demoSong() {
+  const q = 60/112, bars = 32, len = bars*4*q + 1.5, O = new OfflineAudioContext(2, Math.ceil(len*44100), 44100);
+  const out = O.createDynamicsCompressor(), vol = O.createGain(); vol.gain.value=.8; out.connect(vol).connect(O.destination);
+  const hz = m => 440*2**((m-69)/12);
+  const nb = O.createBuffer(1, 22050, 44100), nd = nb.getChannelData(0); for (let i=0;i<nd.length;i++) nd[i]=Math.random()*2-1;
+  const env = (t,a,d,v,to=out) => { const g=O.createGain(); g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(v,t+a); g.gain.exponentialRampToValueAtTime(.0008,t+a+d); g.connect(to); return g; };
+  const osc = (type,f,t,d,to,det=0) => { const o=O.createOscillator(); o.type=type; o.frequency.value=f; o.detune.value=det; o.connect(to); o.start(t); o.stop(t+d); return o; };
+  const filt = (type,f,to,Q=1) => { const x=O.createBiquadFilter(); x.type=type; x.frequency.value=f; x.Q.value=Q; x.connect(to); return x; };
+  const noise = (t,d,to) => { const n=O.createBufferSource(); n.buffer=nb; n.connect(to); n.start(t,Math.random()*.2,d); };
+  const echo = O.createDelay(1), fb = O.createGain(), eg = O.createGain(); echo.delayTime.value=q*.75; fb.gain.value=.42; eg.gain.value=.35; echo.connect(fb).connect(echo); echo.connect(eg).connect(out);
+  const chords = [[38,[62,65,69]],[34,[58,62,65]],[41,[60,65,69]],[36,[60,64,67]],[38,[62,65,69]],[43,[58,62,67]],[34,[58,62,65]],[33,[57,61,64]]];
+  const mel = [74,0,0,77,0,76,0,72, 74,0,0,70,0,72,74,0, 77,0,0,81,0,79,0,77, 76,0,72,0,67,0,72,0, 74,0,0,77,0,81,0,82, 79,0,0,77,0,74,0,0, 70,0,74,0,77,0,74,0, 73,0,76,0,81,0,0,0];
+  const beats = [];
+  for (let b=0;b<bars;b++) {
+    const [root,ch] = chords[b%8], t0 = b*4*q, brk = b>=16&&b<18, full = b>=8&&!brk;
+    for (const n of ch) for (const det of [-9,8]) { const g=env(t0,.5,4*q,.05); osc('sawtooth',hz(n),t0,4*q+.6,filt('lowpass',brk?1900:full?1200:750,g),det); }
+    for (let i=0;i<16;i++) { const t=t0+i*q/4, oct=[0,0,12,0,0,12,0,7][i%8];
+      if (!brk) { const g=env(t,.004,.17,.3), f=filt('lowpass',300,g,7); f.frequency.setValueAtTime(full?1500:600+b*70,t); f.frequency.exponentialRampToValueAtTime(130,t+.16); osc('sawtooth',hz(root+oct),t,.22,f); }
+      if (b>=4 && i%4==2) noise(t,.06,filt('highpass',7500,env(t,.001,.06,.2)));
+      if (full && i%2) noise(t,.03,filt('highpass',9000,env(t,.001,.03,.08))); }
+    for (let i=0;i<4;i++) { const t=t0+i*q; beats.push({ t, e: b<4?.3 : brk?.35 : b<8?.5 : b<16?.72 : 1 });
+      if (b>=2 && !brk) { const g=env(t,.002,.3,.95), o=osc('sine',150,t,.34,g); o.frequency.setValueAtTime(150,t); o.frequency.exponentialRampToValueAtTime(44,t+.11); }
+      if (full && i%2) { noise(t,.18,filt('bandpass',1900,env(t,.001,.17,.5),.6)); } }
+    if (b>=16) for (let i=0;i<8;i++) { const n=mel[(b%8)*8+i]; if (!n) continue; const t=t0+i*q/2, g=env(t,.01,.42,.13); g.connect(echo); const f=filt('lowpass',3200,g); osc('square',hz(n),t,.5,f,-4); osc('sawtooth',hz(n),t,.5,f,5); }
+  }
+  return { name:'Demo', buf: await O.startRendering(), beats };
+}
+
+// Segueix el tempo d'una cançó qualsevol: 1) mesura els atacs, 2) estima la pulsació,
+// 3) tria la cadena de cops que millor casa amb tots dos (programació dinàmica)
+function findBeats(buf) {
+  const sr=buf.sampleRate, H=Math.round(sr*.0116), h=H/sr, A=buf.getChannelData(0), B=buf.numberOfChannels>1?buf.getChannelData(1):A;
+  const n=Math.floor(A.length/H), low=new Float32Array(n), high=new Float32Array(n), all=new Float32Array(n), k=1-Math.exp(-2*Math.PI*120/sr);
+  let l1=0,l2=0,p=0;
+  for (let i=0;i<n;i++) { let a=0,b=0,c=0; for (let j=i*H,e=j+H;j<e;j++) { const s=(A[j]+B[j])*.5; l1+=(s-l1)*k; l2+=(l1-l2)*k; a+=l2*l2; b+=s*s; c+=(s-p)*(s-p); p=s; } low[i]=a/H; all[i]=b/H; high[i]=c/H; }
+  const flux = E => { const L=new Float32Array(n), F=new Float32Array(n); let m=0,sd=0;
+    for (let i=0;i<n;i++) { let s=0,c=0; for (let j=Math.max(0,i-1);j<=Math.min(n-1,i+2);j++) { s+=E[j]; c++; } L[i]=Math.log(1e-5+s/c); }
+    for (let i=4;i<n;i++) { F[i]=Math.max(0,L[i]-L[i-4]); m+=F[i]; } m/=n; for (const v of F) sd+=(v-m)*(v-m); sd=Math.sqrt(sd/n)||1; return F.map(v=>Math.min(5,(v-m)/sd)); };
+  const fl=flux(low), fh=flux(high), on=fl.map((v,i)=>v*1.5+fh[i]);
+  let P=.5/h, bv=-1e9;
+  for (let q=Math.round(.35/h);q<=Math.round(.85/h);q++) { let s=0; for (let i=q*2;i<n;i++) s+=on[i]*(on[i-q]+.5*on[i-q*2]); s=s/n*Math.exp(-.5*(Math.log2(q*h/.5)/.7)**2); if (s>bv) { bv=s; P=q; } }
+  const C=new Float32Array(n), from=new Int32Array(n).fill(-1), t0=Math.round(P*.6), t1=Math.round(P*1.6), pen=[];
+  for (let q=t0;q<=t1;q++) pen[q]=60*Math.log(q/P)**2;
+  for (let i=0;i<n;i++) { let m=0,w=-1; for (let q=t0;q<=t1&&q<=i;q++) { const v=C[i-q]-pen[q]; if (v>m) { m=v; w=i-q; } } C[i]=on[i]+m; from[i]=w; }
+  let i=n-1; for (let j=Math.max(0,n-t1);j<n;j++) if (C[j]>C[i]) i=j;
+  const ids=[]; while (i>=0) { ids.unshift(i); i=from[i]; }
+  const W=Math.round(1.5/h), e=ids.map(i=>{ let s=0,c=0; for (let j=Math.max(0,i-W);j<Math.min(n,i+W);j+=3) { s+=all[j]; c++; } return Math.sqrt(s/(c||1)); });
+  const top=[...e].sort((a,b)=>a-b)[Math.floor(e.length*.92)]||1;
+  return ids.map((i,j)=>({ t:i*h, e:Math.min(1,e[j]/top) })).filter(b=>b.e>.06);
+}
+
+/* ---------- Recorregut: es calcula sencer a partir dels cops ---------- */
+let events = [];
+function buildTrack(beats, dur) {
+  events = []; let safe = 0, last = 0, prev = 0;
+  for (const {t,e} of beats) {
+    if (t < 3 || t > dur-1.5) continue;
+    const prog = t/dur, gap = t-last, need = 1.35 - .45*e - .3*prog;
+    if (gap >= need) {
+      const max = gap>1.4?2:1; let nx = safe + (Math.random()<.5?-1:1)*(Math.random()<.35?max:1);
+      if (nx<-2||nx>2) nx = safe - Math.sign(nx); safe = nx;
+      const others = [-2,-1,0,1,2].filter(l=>l!==safe).sort(()=>Math.random()-.5);
+      if (others.includes(prev) && prev!==safe) { others.splice(others.indexOf(prev),1); others.unshift(prev); } // tapa el carril on eres
+      const nB = Math.min(4, 1+Math.floor(e*1.8+prog*1.3+Math.random()*.8));
+      events.push({ t, safe, walls:others.slice(0,nB), h:1.7+e*1.5 }); last = t; prev = safe;
+    } else events.push({ t, safe, gem:safe });
+  }
+}
+
+/* ---------- Estat del joc ---------- */
+let mode = 'menu'; // menu | play | visuals | pause | end
+let resume = 'play', T = 0, scroll = 0, x = 0, vx = 0, lane = 0, idx = 0, beatI = 0, age = 9, score = 0, streak = 0, lives = 3, safeT = 0, shake = 0, flash = 0, best = 0;
+try { best = +localStorage.getItem('pols-best') || 0; } catch {}
+const mult = () => Math.min(5, 1+Math.floor(streak/8));
+const fmt = n => n.toLocaleString('ca-ES');
+function hud() { $('score').textContent=fmt(score); $('mult').textContent='×'+mult(); [...$('lives').children].forEach((e,i)=>e.classList.toggle('off',i>=lives)); }
+function show(m) { mode=m; $('menu').hidden = m!=='menu'; $('end').hidden = m!=='end'&&m!=='pause'; $('hud').hidden = m!=='play'; document.body.style.cursor = m==='visuals'?'none':''; }
+function stop() { if (src) { src.onended=null; try{src.stop()}catch{} src=null; } }
+
+let busy = false;
+async function start(m) {
+  if (busy) return; busy = true;
+  try {
+    const ready = audio(); stop(); $('msg').textContent = 'Preparant la música…';
+    if (!song) song = custom || await demoSong();
+    await ready;
+    buildTrack(song.beats, song.buf.duration);
+    src = AC.createBufferSource(); src.buffer = song.buf; src.connect(analyser);
+    startAt = AC.currentTime + .15; src.start(startAt);
+    T=-.15; idx=0; beatI=0; score=0; streak=0; lives=3; safeT=0; lane=0; past.length=0;
+    show(m); hud(); label(); document.activeElement?.blur();
+  } catch (e) { $('msg').textContent = 'No s’ha pogut engegar l’àudio. Torna-ho a provar.'; console.error(e); }
+  busy = false;
+}
+function label() { $('msg').textContent = custom ? 'Cançó: '+custom.name+' · '+custom.beats.length+' cops trobats. Prem Juga o Mode visuals.' : 'Amb música de la demo. Al mode visuals, Esc per sortir i F per pantalla completa.'; }
+function finish(won) {
+  stop(); const rec = score>best; if (rec) { best=score; try{localStorage.setItem('pols-best',best)}catch{} }
+  $('endT').textContent = won ? 'Has arribat al final' : 'Fora de pista';
+  $('endP').textContent = fmt(score)+' punts. '+(rec?'És el teu rècord.':'Rècord: '+fmt(best)+'.');
+  $('again').textContent = 'Torna-hi'; show('end'); $('again').focus();
+}
+function pause() {
+  if (mode!=='play'&&mode!=='visuals') return; resume = mode; AC.suspend();
+  $('endT').textContent='Pausa'; $('endP').textContent=song.name; $('again').textContent='Continua'; show('pause'); $('again').focus();
+}
+$('play').onclick = () => start('play');
+$('visuals').onclick = () => start('visuals');
+$('pauseB').onclick = pause;
+$('again').onclick = () => { if (mode==='pause') { AC.resume(); show(resume); document.activeElement?.blur(); } else start('play'); };
+$('toMenu').onclick = menu;
+function menu() { stop(); AC?.resume(); show('menu'); label(); }
+addEventListener('visibilitychange', () => { if (document.hidden && mode==='play') pause(); });
+
+async function load(f) {
+  if (!f || busy) return; busy = true; $('msg').textContent = 'Escoltant '+f.name+'…';
+  try { audio(); const buf = await AC.decodeAudioData(await f.arrayBuffer()); await new Promise(r=>setTimeout(r,30));
+    song = custom = { name:f.name.replace(/\.[^.]+$/,''), buf, beats:findBeats(buf) }; label();
+  } catch (e) { $('msg').textContent = 'No puc llegir aquest fitxer. Prova amb un MP3 o un WAV.'; }
+  busy = false;
+}
+$('file').onchange = e => { load(e.target.files[0]); e.target.value=''; };
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => { e.preventDefault(); if (mode==='menu') load(e.dataTransfer.files[0]); });
+
+const move = d => { if (mode==='play') lane = Math.max(-2, Math.min(2, lane+d)); };
+addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  if (k==='arrowleft'||k==='a') move(-1); else if (k==='arrowright'||k==='d') move(1);
+  else if (k==='escape') { if (mode==='visuals') menu(); else pause(); }
+  else if (k==='p') pause();
+  else if (k==='f') { const d=document; (d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen?.())?.catch?.(()=>{}); }
+});
+$('c').addEventListener('pointerdown', e => { if (mode==='visuals') return menu(); move(e.clientX<innerWidth/2?-1:1); });
+
+/* ---------- Bucle ---------- */
+const M = new THREE.Matrix4(), Q0 = new THREE.Quaternion(), Q1 = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), UP = new THREE.Vector3(0,1,0);
+const put = (m,i,px,py,pz,sx,sy,sz) => m.setMatrixAt(i, M.compose(P.set(px,py,pz), Q0, S.set(sx,sy,sz)));
+const hash = n => { const s=Math.sin(n*127.1+311.7)*43758.5453; return s-Math.floor(s); };
+const spec = new Float32Array(64);
+
+function hear(dt, live) {
+  if (live) analyser.getByteFrequencyData(freq);
+  for (let i=0;i<64;i++) { let v;
+    if (live) { const a=Math.floor(2*1.095**i), b=Math.max(a+1,Math.floor(2*1.095**(i+1))); v=0; for (let j=a;j<b;j++) v=Math.max(v,freq[Math.min(j,freq.length-1)]); v=Math.max(0,v/255-.25)/.75; v=v*v*(1+i/90); }
+    else v = .16+.13*Math.sin(clock*1.7+i*.42)*Math.sin(clock*.9-i*.19);
+    v=Math.min(1,v); spec[i] += (v-spec[i])*Math.min(1,dt*(v>spec[i]?26:9)); specData[i]=spec[i]*255; }
+  specTex.needsUpdate = true;
+}
+
+let clock = 0;
+function step(dt) {
+  if (mode==='pause') return;
+  clock += dt; const run = mode==='play'||mode==='visuals';
+  if (run) { T += dt; const real = AC.currentTime-startAt-(AC.outputLatency||0); T += (real-T)*(Math.abs(real-T)>.12?1:.08); }
+  scroll += SPEED*dt*(run?1:.45);
+  hear(dt, run);
+  age += dt;
+  if (run) while (beatI<song.beats.length && song.beats[beatI].t<=T) { age=T-song.beats[beatI].t; beatI++; }
+  else if (age>1.4) age = 0;
+
+  // Moviment
+  if (mode==='visuals') { const n=events[idx]; if (n && n.t-T<.6) lane=n.safe; }
+  else if (!run) lane = 1+Math.round(Math.sin(clock*.5)*.8);
+  const px = x; x += (lane*LANE-x)*(1-Math.exp(-dt*13)); vx += ((x-px)/Math.max(dt,.001)-vx)*Math.min(1,dt*14);
+
+  // Xocs i cristalls, just quan l'objecte arriba a la moto
+  safeT = Math.max(0, safeT-dt);
+  while (run && idx<events.length && events[idx].t<=T) {
+    const ev = events[idx++];
+    if (mode!=='play') { if (ev.walls===undefined) ev.got=true; continue; }
+    if (ev.walls) {
+      if (!safeT && ev.walls.some(l=>Math.abs(l*LANE-x)<1.65)) { lives--; streak=0; safeT=1.2; shake=calm?0:1; flash=1; if (lives<=0) { hud(); finish(false); break; } }
+      else score += 10*mult();
+    } else if (Math.abs(ev.gem*LANE-x)<1.7) { ev.got=true; streak++; if (streak%15===0) lives=Math.min(3,lives+1); score += 25*mult(); }
+    else streak = 0;
+    hud();
+  }
+  if (run && T>=song.buf.duration-.1) { if (mode==='visuals') start('visuals'); else finish(true); }
+  if (mode==='play') $('bar').style.transform = 'scaleX('+Math.max(0,Math.min(1,T/song.buf.duration))+')';
+  flash = Math.max(0, flash-dt*2.2); $('hit').style.opacity = flash*.8;
+  shake = Math.max(0, shake-dt*2.5);
+
+  // Uniforms
+  const kick = Math.exp(-age*6), bass = (spec[2]+spec[5]+spec[8]+spec[11])/4;
+  U.uScroll.value = scroll % 1200; U.uKick.value = calm?kick*.4:kick; U.uAge.value = age; U.uBass.value = bass; U.uX.value = x;
+
+  // Moto
+  bike.position.x = x; bike.rotation.z = -Math.max(-.55,Math.min(.55,vx*.024)); bike.rotation.y = -Math.max(-.22,Math.min(.22,vx*.009));
+  bike.visible = !safeT || Math.floor(safeT*12)%2===0 || calm;
+  for (const w of wheels) w.rotation.x -= SPEED*dt/.72;
+
+  // Estela
+  past.unshift([scroll,x]); while (past.length>2 && scroll-past[past.length-2][0]>26) past.pop();
+  for (let i=0,j=0;i<TN;i++) { const back=i*.52, s=scroll-back; while (j<past.length-1 && past[j+1][0]>s) j++;
+    const a=past[j], b=past[j+1]||a, k=a[0]===b[0]?0:Math.min(1,(a[0]-s)/(a[0]-b[0])), tx=a[1]+(b[1]-a[1])*k;
+    tp.set([tx,.05,1.7+back, tx,.95,1.7+back], i*6); }
+  trailGeo.attributes.position.needsUpdate = true;
+
+  // Ciutat: cada edifici escolta una freqüència
+  let n=0; const cell=11, c0=Math.floor(scroll/cell);
+  for (let i=-1;i<22;i++) for (let s=-1;s<=1;s+=2) for (let r=0;r<4;r++) {
+    const id=(c0+i)*8+r*2+(s>0?1:0), h1=hash(id), h2=hash(id+.5); if (r && h1<.22) continue;
+    const v=spec[Math.min(63,Math.floor(4+h2*46))], hgt=(r?5+r*5:1.2)+h1*(5+r*7)+v*(7+r*8), wd=5+h2*3.5;
+    put(city, n++, s*(17+r*13+h1*2), hgt/2, scroll-(c0+i)*cell, wd, hgt, wd);
+  }
+  city.count=n; city.instanceMatrix.needsUpdate=true;
+
+  // Arcs sobre la pista
+  n=0; const a0=Math.floor(scroll/96);
+  for (let i=0;i<4;i++) { const z=scroll-(a0+i)*96; put(arcs,n++,-9.6,5,z,.5,10,.5); put(arcs,n++,9.6,5,z,.5,10,.5); put(arcs,n++,0,10.1,z,19.7,.4,.5); }
+  arcs.count=n; arcs.instanceMatrix.needsUpdate=true;
+
+  // Murs i cristalls
+  let w=0,g=0;
+  if (run) for (let i=Math.max(0,idx-4);i<events.length;i++) {
+    const ev=events[i], z=-(ev.t-T)*SPEED; if (z<-VIEW) break; if (z>12) continue;
+    if (ev.walls) { const grow=Math.min(1,(VIEW+z)/40); for (const l of ev.walls) if (w<140) { const h=ev.h*grow+.02; put(walls,w++,l*LANE,h/2,z,LANE-.3,h,.8); } }
+    else if (!ev.got && g<120) { Q1.setFromAxisAngle(UP, clock*3+i); gems.setMatrixAt(g++, M.compose(P.set(ev.gem*LANE,1.15+kick*.2,z), Q1, S.set(1,1.35,1).multiplyScalar(1+kick*.2))); }
+  }
+  walls.count=w; walls.instanceMatrix.needsUpdate=true; gems.count=g; gems.instanceMatrix.needsUpdate=true;
+
+  for (let i=0;i<DN;i++) { dPos[i*3+2]+=SPEED*dt*(run?1:.45); if (dPos[i*3+2]>12) dPos[i*3+2]-=212; }
+  dust.geometry.attributes.position.needsUpdate = true;
+
+  // Càmera
+  const sway = mode==='visuals' && !calm ? Math.sin(clock*.27) : 0;
+  cam.fov = baseFov+(calm?0:bass*5); cam.updateProjectionMatrix();
+  cam.position.set(x*.6+sway*4+(Math.random()-.5)*shake*.7, 4.1+(mode==='visuals'?Math.sin(clock*.19)*1.3:0)+(Math.random()-.5)*shake*.7, camZ);
+  if (mode==='menu') { cam.position.x=-1; cam.lookAt(-2, -1.6, -14); } else cam.lookAt(x*.4, 2.6, -16); cam.rotateZ(calm?0:-vx*.0016);
+  ring.position.x = cam.position.x*.8;
+}
+
+// Si l'ordinador va just, baixa la resolució i després treu el resplendor
+let prev = 0, slow = 0, stage = 0, manual = false;
+function frame(now) {
+  if (manual) return; requestAnimationFrame(frame);
+  const raw=(now-prev)/1000; prev=now; if (raw<=0||raw>1) return;
+  slow += (raw-slow)*.04;
+  if (slow>.027 && clock>2 && stage<3) { stage++; slow=.016; if (stage<3) { ratio=Math.max(.6,ratio*.7); size(); } else bloom.enabled=false; }
+  step(Math.min(raw,.05)); composer.render();
+}
+label(); requestAnimationFrame(t => { prev=t; requestAnimationFrame(frame); });
+
+// Per trastejar des de la consola
+window.pols = { step, render:()=>composer.render(), manual:()=>manual=true, get s(){ return {mode,T,score,lives,idx,n:events.length,rows:events.filter(e=>e.walls).length,beats:song?.beats.length}; }, findBeats, get song(){return song}, move };
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"name": "Tots al clot!", "short_name": "Tots al clot!", "lang": "ca", "start_url": "./", "scope": "./", "display": "fullscreen", "background_color": "#efe4cc", "theme_color": "#efe4cc", "icons": [{"src": "icona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}
